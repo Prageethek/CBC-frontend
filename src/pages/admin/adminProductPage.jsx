@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { sampleProducts } from "../../assets/products";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { FaEdit, FaTrash } from "react-icons/fa";
 
 export default function AdminProductPage() {
   const [products, setProducts] = useState(sampleProducts);
@@ -17,6 +18,9 @@ export default function AdminProductPage() {
     getProducts();
   }, []);
 
+  function write(){
+    console.log("Button clicked");
+  }
   return (
     <div className="w-full h-full max-h-full border-10 border-red-600 overflow-y-scroll relative">
       <Link
@@ -34,6 +38,7 @@ export default function AdminProductPage() {
             <th>Labelled Price</th>
             <th>Price</th>
             <th>Stock</th>
+            <th>Delete/Update</th>
           </tr>
         </thead>
 
@@ -48,6 +53,12 @@ export default function AdminProductPage() {
               <td>{product.labelledPrice}</td>
               <td>{product.price}</td>
               <td>{product.stock}</td>
+              <td>
+                <div className="flex justify-center items-center gap-3">
+                  <FaTrash className=" text-[20px] text-red-900 cursor-pointer"/>
+                  <FaEdit className=" text-[20px] text-blue-900 cursor-pointer"/>
+                </div>
+              </td>
             </tr>
           ))}
         </tbody>
