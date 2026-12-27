@@ -1,15 +1,19 @@
+import Header from "../components/header";
+import { Route, Routes } from "react-router-dom";
+
 export default function Home() {
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <div className="bg-white p-10 rounded-xl shadow-lg text-center">
-        <h1 className="text-4xl font-bold text-blue-600">Home Page</h1>
-
-        <p className="mt-4 text-gray-600">Welcome to our website.</p>
-
-        <button className="mt-6 bg-blue-500 text-white px-5 py-2 rounded hover:bg-blue-600">
-          Get Started
-        </button>
-      </div>
+    <div className="w-full h-screen flex flex-col items-center">
+      <Header />
+     <div className="w-full max-h-[calc(100vh-80px)] flex flex-col items-center justify-center">
+    <Routes path="/*">
+    <Route path="/" element={<h1>Home </h1>}/>
+    <Route path="/products" element={<h1>Prpoduct </h1>}/>
+    <Route path="/about" element={<h1>About </h1>}/>
+    <Route path="/contact" element={<h1>Contact </h1>}/>
+    <Route path="/*" element={<h1>404 Not Found</h1>}/>
+    </Routes>
+     </div>
     </div>
   );
 }
