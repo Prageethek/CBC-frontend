@@ -11,15 +11,15 @@ function App() {
   return (
     <BrowserRouter>
       <div>
-        <Toaster position="top-right"/>
+        <Toaster position="top-right" />
         {/* <Header /> */}
         <Routes path="/">
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
+          <Route path="/signup" element={<RegisterPage />} />
           <Route path="/signup1" element={<RegisterPage />} />
           <Route path="/admin/*" element={<AdminPage />} />
-          <Route path="/*" element={<h1>404 Not Found</h1>} />
+          <Route path="/*" element={<Home />} />
         </Routes>
       </div>
     </BrowserRouter>

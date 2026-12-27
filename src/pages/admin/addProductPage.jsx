@@ -7,7 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 export default function AddProductPage() {
   const [productId, setProductId] = useState("");
   const [name, setName] = useState("");
-  const [altNames, setAltNames] = useState("");
+  const [altName, setAltName] = useState("");
   const [images, setImages] = useState([]);
   const [description, setDescription] = useState("");
   const [labelledPrice, setLabelledPrice] = useState(0);
@@ -37,7 +37,7 @@ export default function AddProductPage() {
     const product = {
       productId: productId,
       name: name,
-      altNames: altNamesArray,
+      altName: altNameArray,
       images: imageUrls,
       description: description,
       labelledPrice: labelledPrice,
@@ -49,7 +49,7 @@ export default function AddProductPage() {
     handleAddProduct(product);
   }
 
-  const altNamesArray = altNames.split(",");
+  const altNameArray = altName.split(",");
   const token = localStorage.getItem("token");
   if (!token) {
     toast.error("You should login first");
@@ -97,8 +97,8 @@ export default function AddProductPage() {
         <input
           type="text"
           placeholder="Alt Names"
-          value={altNames}
-          onChange={(e) => setAltNames(e.target.value)}
+          value={altName}
+          onChange={(e) => setAltName(e.target.value)}
         />
         <input
           type="file"
