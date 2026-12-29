@@ -11,16 +11,22 @@ export default function AdminProductPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    getProducts();
-    setIsLoading(false);
+    if (isLoading == true) {
+      getProducts();
+    }
   }, [isLoading]);
 
   async function getProducts() {
-    const response = await axios.get(
-      import.meta.env.VITE_BACKEND_URL + "/products",
-    );
-    setProducts(response.data);
-    console.log("FETCHING", Date.now());
+    try {
+      const response = await axios.get(
+        import.meta.env.VITE_BACKEND_URL + "/products",
+      );
+      setProducts(response.data);
+    } catch (e) {
+      toast.error("Failed to load products");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   async function deleteProduct(productId) {
@@ -40,7 +46,8 @@ export default function AdminProductPage() {
         },
       );
       toast.success("product delete successfuly");
-      await getProducts();
+      setIsLoading(true);
+      // await getProducts();
     } catch (e) {
       toast.error("product delete unsuccessfull");
     }
@@ -54,11 +61,11 @@ export default function AdminProductPage() {
       >
         +
       </Link>
-      {isLoading ? (<div className="w-full h-full flex justify-center items-center ">
-        <div className="w-[70px] h-[70px]  border-[5px] border-gray-300 border-t-blue-500 rounded-full animate-spin">
-
+      {isLoading ? (
+        <div className="w-full h-full flex justify-center items-center ">
+          <div className="w-[70px] h-[70px]  border-[5px] border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
         </div>
-      </div>)  : 
+      ) : (
         <table className="w-full text-center">
           <thead>
             <tr>
@@ -102,7 +109,7 @@ export default function AdminProductPage() {
             ))}
           </tbody>
         </table>
-      }
+      )}
     </div>
   );
 }
